@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8f3e9">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2732%27%20r%3D%2730%27%20fill%3D%27%23dfe8d3%27%20stroke%3D%27%23526b53%27%20stroke-width%3D%273%27/%3E%3Cpath%20d%3D%27M32%2047C28%2038%2028%2026%2032%2013C36%2026%2036%2038%2032%2047Z%27%20fill%3D%27%23526b53%27/%3E%3Cpath%20d%3D%27M30%2047C24%2043%2018%2037%2017%2026C24%2029%2029%2036%2030%2047Z%27%20fill%3D%27%236f8c6e%27/%3E%3Cpath%20d%3D%27M34%2047C40%2043%2046%2037%2047%2026C40%2029%2035%2036%2034%2047Z%27%20fill%3D%27%236f8c6e%27/%3E%3Ccircle%20cx%3D%2747%27%20cy%3D%2717%27%20r%3D%274%27%20fill%3D%27%23c4688a%27/%3E%3C/svg%3E">
+<title>CỎ Workshop — Chạm tay vào điều xinh xắn</title>
+<meta name="description" content="CỎ Workshop: tự tay làm gương vỏ sò, khung tranh, hoa thủ công, ly gốm sứ và quà tặng handmade. Có combo ưu đãi, đồ ăn nhẹ, hộp quà và thư viết tay.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#f8f3e9; --paper:#fffdf8; --green:#526b53; --green-d:#3d5740; --sage:#c5d2b8;
+  --pink:#efd8d1; --rose:#b77e73; --yellow:#eee3bd; --ink:#354536; --muted:#6f7a6c;
+  --line:rgba(82,107,83,.15); --shadow:0 18px 48px rgba(65,83,61,.12);
+  --g:rgba(197,210,184,.34);           /* màu ô caro */
+  --logo-pink:#c4688a;
+  --soft:#e9eddf;                      /* nền nhấn nhẹ */
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;overflow-x:hidden;line-height:1.6}
+/* nền caro gingham pastel: hai lớp sọc chồng nhau tạo ô đậm ở giao điểm */
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:repeating-linear-gradient(0deg,var(--g) 0 24px,transparent 24px 48px),
+                   repeating-linear-gradient(90deg,var(--g) 0 24px,transparent 24px 48px);
+  transition:background-image .6s}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p{margin-top:0}
+.wrap{width:min(1140px,calc(100% - 40px));margin:auto}
+.section{padding:78px 0}
+
+/* ===== kính mờ ===== */
+.glass{background:rgba(255,253,248,.62);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);border:1px solid rgba(255,255,255,.92);box-shadow:0 10px 30px rgba(53,69,54,.08)}
+
+/* ===== nav ===== */
+.nav{position:sticky;top:12px;z-index:20;width:min(1140px,calc(100% - 28px));margin:14px auto 0;padding:12px 18px;border-radius:22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:inline-flex;align-items:center;gap:10px;color:var(--green)}
+.logo-mark{width:44px;height:44px;flex:none;transition:transform .35s}
+.brand:hover .logo-mark{transform:rotate(-8deg) scale(1.06)}
+.logo-word{display:flex;align-items:baseline;gap:7px;line-height:1}
+.logo-word b{font:800 35px 'Playfair Display',serif;letter-spacing:.5px;color:var(--logo-pink)}
+.logo-word b i{font-style:normal;color:inherit}
+.logo-word small{font:italic 600 15px 'Playfair Display',serif;letter-spacing:0;text-transform:none;color:var(--muted)}
+.fb-link{display:inline-flex;align-items:center;gap:9px;margin:2px 0 14px;padding:9px 18px 9px 10px;border-radius:999px;background:rgba(255,253,248,.75);border:1px solid #fff;color:var(--green);font:800 13px 'DM Sans',sans-serif;box-shadow:0 6px 16px rgba(53,69,54,.1);transition:.25s}
+.fb-link:hover{transform:translateY(-2px);background:#fff}
+.fb-ico{width:24px;height:24px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font:800 15px 'Playfair Display',serif;line-height:1}
+.footer-brand{justify-content:center;margin-bottom:12px}
+@media(max-width:520px){.logo-mark{width:38px;height:38px}.logo-word b{font-size:29px}.nav .logo-word small{display:none}}
+.navlinks{display:flex;gap:22px;font-size:13px;font-weight:700;color:#637363}
+.navlinks a:hover{color:var(--rose)}
+.menu-toggle{display:none;border:1px solid #dce4d5;background:#f7f8f1;color:var(--green);padding:10px 14px;border-radius:999px;font:800 13px 'DM Sans',sans-serif;cursor:pointer}
+.btn{display:inline-block;border:0;border-radius:999px;padding:13px 22px;background:var(--green);color:#fff;font:800 13px 'DM Sans',sans-serif;cursor:pointer;transition:.25s;box-shadow:0 8px 18px rgba(82,107,83,.28);position:relative;overflow:hidden}
+.btn:hover{transform:translateY(-3px);background:var(--green-d)}
+.btn.light{background:var(--paper);color:var(--green);box-shadow:none}
+.btn.light:hover{background:#fff}
+.badge{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;margin-left:6px;border-radius:99px;background:var(--rose);font-size:11px}
+.badge.bump{animation:bump .4s}
+@keyframes bump{50%{transform:scale(1.5)}}
+
+/* ===== chung ===== */
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:99px;background:#e5ebdc;color:var(--green);font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase}
+.head{text-align:center;max-width:680px;margin:0 auto 40px}
+.head h2,.feature-copy h2{font:700 clamp(32px,4.5vw,48px)/1.12 'Playfair Display',serif;letter-spacing:-1px;margin:15px 0}
+.head p,.feature-copy>p{color:var(--muted);font-size:14px;line-height:1.8}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.price{color:var(--rose);font-weight:800;font-size:14px}
+.link{font-size:13px;font-weight:800;border-bottom:1px solid #aab99f;padding-bottom:4px}
+
+/* ===== hero ===== */
+.hero{padding:70px 0;display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center;min-height:620px}
+.hero h1{font:800 clamp(46px,6vw,76px)/1.04 'Playfair Display',serif;letter-spacing:-2px;margin:22px 0}
+.hero h1 em{font-style:normal;color:#9a756a}
+.hero p{max-width:480px;color:var(--muted);font-size:15px;line-height:1.85}
+.actions{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:28px}
+.stats{display:flex;gap:26px;margin-top:34px;flex-wrap:wrap}
+.stats b{display:block;font:800 26px 'Playfair Display',serif;color:var(--green);line-height:1.1}
+.stats span{font-size:12px;color:var(--muted);font-weight:600}
+.art{min-height:445px;position:relative;display:grid;place-items:center}
+.checker{position:absolute;inset:28px 15px 22px 30px;border-radius:35px;transform:rotate(3deg);background-color:#e9e7d5;
+  background-image:linear-gradient(45deg,#ffffff8c 25%,transparent 25%,transparent 75%,#ffffff8c 75%),linear-gradient(45deg,#ffffff8c 25%,transparent 25%,transparent 75%,#ffffff8c 75%);
+  background-position:0 0,16px 16px;background-size:32px 32px}
+.art-card{position:relative;width:min(370px,84%);height:370px;border:8px solid rgba(255,255,255,.65);border-radius:190px 190px 34px 34px;background:linear-gradient(145deg,#e9d8cd,#d7e0ce);display:grid;place-items:center;box-shadow:var(--shadow);overflow:hidden;transition:transform .15s}
+.craft{font-size:150px;filter:drop-shadow(0 16px 12px rgba(53,69,54,.15));animation:float 4s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(-6px)}50%{transform:translateY(-19px)}}
+.art-caption{position:absolute;bottom:22px;font:700 17px 'Playfair Display',serif;color:var(--green)}
+.chip{position:absolute;padding:12px 15px;border-radius:16px;font-size:12px;font-weight:800;box-shadow:var(--shadow)}
+.c1{right:0;top:48px;transform:rotate(5deg)}
+.c2{left:0;bottom:42px;transform:rotate(-6deg)}
+
+/* ===== lợi ích ===== */
+.benefits{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.benefit{padding:26px 22px;border-radius:22px;transition:.3s}
+.benefit:hover{transform:translateY(-7px);box-shadow:var(--shadow)}
+.ico{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;font-size:28px;margin-bottom:14px;background:var(--soft)}
+.benefit:nth-child(2) .ico{background:var(--pink)}
+.benefit:nth-child(3) .ico{background:var(--yellow)}
+.benefit h3{font:700 19px 'Playfair Display',serif;margin-bottom:6px}
+.benefit p{font-size:13px;color:var(--muted);line-height:1.7;margin:0}
+
+/* ===== sản phẩm ===== */
+.product{padding:22px;border-radius:23px;transition:.3s}
+.product:hover{transform:translateY(-7px);box-shadow:var(--shadow)}
+.product-emoji{height:130px;border-radius:17px;background:#e9eddf;display:grid;place-items:center;font-size:68px;margin-bottom:17px}
+.product:nth-child(2n) .product-emoji{background:#f2e2dc}
+.product:nth-child(3n) .product-emoji{background:#f0e9cf}
+.product h3{font:700 20px 'Playfair Display',serif;margin-bottom:6px}
+.product small{display:block;color:var(--muted);font-size:12px;line-height:1.6;margin-top:9px}
+.shop-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+.mini-btn{border:1px solid #9caf91;background:#f9fbf5;color:var(--green);border-radius:999px;padding:9px 14px;font:800 12px 'DM Sans',sans-serif;cursor:pointer;transition:.2s}
+.mini-btn:hover{background:var(--green);color:#fff;transform:translateY(-2px)}
+
+/* ===== chọn kích thước + số lượng ===== */
+.buy{display:grid;gap:10px;margin-top:14px}
+.buy select{width:100%;border:1px solid #dce3d5;background:#fffefa;border-radius:12px;padding:10px 12px;font:600 12px 'DM Sans',sans-serif;color:var(--ink);outline:none;transition:.2s}
+.buy select:focus{border-color:#8da487;box-shadow:0 0 0 3px rgba(197,210,184,.4)}
+.buy-line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.stepper{display:inline-flex;align-items:center;gap:4px;background:#f1f3e9;border-radius:999px;padding:3px}
+.stepper button{width:28px;height:28px;border:0;border-radius:50%;background:#fff;color:var(--rose);font:800 15px 'DM Sans',sans-serif;cursor:pointer;transition:.2s}
+.stepper button:hover{background:var(--rose);color:#fff}
+.stepper b{min-width:28px;text-align:center;font-size:13px}
+.buy-total{font-weight:800;font-size:13px;color:var(--green)}
+.buy .mini-btn{justify-self:start}
+.cart-row .sub{color:var(--muted)}
+.cart-row .line{color:var(--green);font-weight:800}
+
+/* ===== combo ===== */
+.combo-wrap{background-color:var(--soft);border-radius:30px;padding:38px 28px;
+  background-image:linear-gradient(45deg,#ffffff55 25%,transparent 25%,transparent 75%,#ffffff55 75%),linear-gradient(45deg,#ffffff55 25%,transparent 25%,transparent 75%,#ffffff55 75%);
+  background-position:0 0,18px 18px;background-size:36px 36px}
+.combo{padding:24px;border-radius:21px}
+.combo .number{font-size:11px;font-weight:800;color:var(--rose);letter-spacing:1px}
+.combo h3{font:700 21px 'Playfair Display',serif;margin:10px 0}
+.combo .price{font-size:23px}
+.combo p{font-size:12px;line-height:1.65;color:var(--muted);margin:10px 0 0}
+
+/* ===== theo dịp ===== */
+.season-card{padding:22px;border-radius:22px;transition:.25s}
+.season-card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.season-icon{height:104px;border-radius:16px;display:grid;place-items:center;font-size:56px;background:#f1e2dc;margin-bottom:15px}
+.season-card:nth-child(2) .season-icon,.season-card:nth-child(5) .season-icon{background:#e8eddf}
+.season-card:nth-child(3) .season-icon,.season-card:nth-child(6) .season-icon{background:#f0e8cf}
+.season-tag{font-size:10px;font-weight:800;letter-spacing:1px;color:var(--rose);text-transform:uppercase}
+.season-card h3{font:700 20px 'Playfair Display',serif;margin:8px 0}
+.season-card p{font-size:12px;line-height:1.7;color:var(--muted);min-height:60px}
+.form-note{font-size:11px;color:var(--muted);line-height:1.6}
+
+/* ===== đồ ăn nhẹ ===== */
+.snack-banner{display:grid;grid-template-columns:.85fr 1.15fr;gap:28px;align-items:center;padding:30px;border-radius:28px;background:#f0e7d3}
+.snack-art{min-height:210px;border-radius:22px;display:grid;place-items:center;background-color:#fffaf0;font-size:88px;
+  background-image:linear-gradient(45deg,#e7dcc4 25%,transparent 25%,transparent 75%,#e7dcc4 75%),linear-gradient(45deg,#e7dcc4 25%,transparent 25%,transparent 75%,#e7dcc4 75%);
+  background-position:0 0,15px 15px;background-size:30px 30px}
+.snack-copy h2{font:700 clamp(28px,4vw,42px)/1.1 'Playfair Display',serif;margin:13px 0}
+.snack-copy p{font-size:13px;line-height:1.8;color:#697565}
+
+/* ===== trải nghiệm ===== */
+.feature{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:center}
+.feature-art{min-height:360px;border-radius:30px;background-color:#f0ddd6;display:grid;place-items:center;position:relative;overflow:hidden;
+  background-image:linear-gradient(45deg,#ffffff55 25%,transparent 25%,transparent 75%,#ffffff55 75%),linear-gradient(45deg,#ffffff55 25%,transparent 25%,transparent 75%,#ffffff55 75%);
+  background-position:0 0,18px 18px;background-size:36px 36px}
+.feature-art>span{font-size:140px;filter:drop-shadow(0 15px 10px rgba(53,69,54,.13))}
+.feature-art .note{position:absolute;bottom:20px;right:18px;max-width:210px;padding:15px;border-radius:18px;font-size:12px;line-height:1.6}
+.checklist{list-style:none;padding:0;margin:22px 0;display:grid;gap:14px}
+.checklist li{display:flex;gap:11px;font-size:13px;line-height:1.65}
+.tick{width:23px;height:23px;flex:0 0 23px;border-radius:50%;background:#e3ebdb;color:var(--green);display:grid;place-items:center;font-weight:900}
+
+/* ===== đặt lịch ===== */
+.policy{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.policy article{padding:22px;border-radius:20px}
+.policy .e{font-size:26px}
+.policy .late{background:rgba(246,228,222,.75)}
+.policy b{display:block;font:700 19px 'Playfair Display',serif;margin:10px 0}
+.policy p{font-size:12px;line-height:1.7;color:var(--muted);margin:0}
+.cta{padding:56px 25px;text-align:center;border-radius:32px;background:var(--green);color:#fffdf8;position:relative;overflow:hidden}
+.cta h2{font:700 clamp(32px,4vw,48px)/1.1 'Playfair Display',serif;margin:12px 0}
+.cta p{font-size:14px;line-height:1.7;color:#e1e8dc}
+.cta .rule{display:inline-block;max-width:560px;margin:4px auto 22px;padding:10px 16px;border-radius:14px;background:rgba(255,255,255,.14);font-size:13px;line-height:1.6}
+.cta .eyebrow{background:rgba(255,255,255,.16);color:#fff}
+
+/* ===== form / giỏ hàng / đánh giá ===== */
+.panel{border-radius:24px;padding:25px}
+.panel h3{font:700 24px 'Playfair Display',serif;margin-bottom:14px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.field{display:grid;gap:7px}
+.field.full{grid-column:1/-1}
+.field label{font-size:12px;font-weight:800;color:#60715f}
+.field input,.field textarea,.field select{width:100%;border:1px solid #dce3d5;background:#fffefa;border-radius:12px;padding:12px 13px;font:13px 'DM Sans',sans-serif;color:var(--ink);outline:none;transition:.2s}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:#8da487;box-shadow:0 0 0 3px rgba(197,210,184,.4)}
+.field textarea{min-height:95px;resize:vertical}
+.shop-layout{display:grid;grid-template-columns:1fr .9fr;gap:22px;align-items:start}
+.cart-list{display:grid;gap:10px;margin:15px 0}
+.cart-row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px;border-radius:13px;background:#f1f3e9;font-size:12px}
+.qty{display:flex;align-items:center;gap:8px;font-weight:800}
+.qty button{width:26px;height:26px;border:1px solid #c9d3bf;background:#fff;border-radius:50%;color:var(--rose);font-weight:800;cursor:pointer}
+.total{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:15px;font-weight:800}
+.rating-stars{display:flex;gap:5px}
+.rating-stars button{border:0;background:transparent;font-size:27px;color:#d5d5c8;cursor:pointer;padding:0}
+.rating-stars button.active{color:#d49b4e}
+.review-card{padding:17px;border-radius:17px;background:#fffdf8;border:1px solid #e8ebdf;margin-top:12px}
+.review-top{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.review-name{font-weight:800;font-size:13px}
+.review-stars{color:#d49b4e;letter-spacing:2px}
+.review-card p{font-size:13px;line-height:1.7;color:var(--muted);margin:9px 0 0}
+.notice{padding:12px 14px;border-radius:12px;background:#e8efdf;color:#49634a;font-size:12px;line-height:1.6;margin-top:12px}
+.notice.warn{background:#f6e4de;color:#8a5348}
+
+/* ===== FAQ ===== */
+.faq{max-width:780px;margin:auto}
+details{border-radius:16px;padding:18px 21px;margin:10px 0}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;font-size:14px;font-weight:800}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-size:20px;color:var(--rose);transition:transform .3s}
+details[open] summary:after{transform:rotate(45deg)}
+details p{font-size:13px;line-height:1.7;color:var(--muted);margin:13px 25px 0 0}
+footer{text-align:center;padding:30px 0 90px;color:#7c8878;font-size:12px}
+
+/* ===== thông báo nhỏ & lối tắt ===== */
+.toast{position:fixed;left:50%;bottom:78px;transform:translate(-50%,20px);opacity:0;z-index:40;padding:12px 20px;border-radius:999px;font-size:13px;font-weight:700;color:var(--green);pointer-events:none;transition:.3s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.quick-dock{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:25;display:none;gap:8px}
+.quick-dock a{min-width:132px;min-height:42px;display:flex;align-items:center;gap:9px;padding:0 13px;border-radius:15px;font-size:15px;color:var(--green);transition:.2s}
+.quick-dock a span{font-size:12px;font-weight:800;white-space:nowrap}
+.quick-dock a:hover{transform:translateX(-4px)}
+@media(min-width:1400px){.quick-dock{display:grid}}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+.reveal.show{opacity:1;transform:none}
+
+/* ===== responsive ===== */
+@media(max-width:900px){
+  .menu-toggle{display:block}
+  .nav{flex-wrap:wrap}
+  .navlinks{display:none;order:4;width:100%;padding:12px 4px 4px;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}
+  .navlinks.open{display:grid}
+  .navlinks a{padding:10px 12px;background:#f2f4ec;border-radius:12px}
+  .benefits,.policy{grid-template-columns:1fr 1fr}
+}
+@media(max-width:800px){
+  .hero{grid-template-columns:1fr;padding-top:50px;gap:12px}
+  .art{min-height:400px}
+  .grid,.policy,.shop-layout,.form-grid,.feature,.snack-banner,.benefits{grid-template-columns:1fr}
+  .field.full{grid-column:auto}
+  .feature{gap:28px}
+  .section{padding:58px 0}
+  .snack-art{min-height:160px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="lg-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef4e6"/><stop offset="1" stop-color="#c5d2b8"/></linearGradient>
+    <pattern id="lg-check" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#fff" opacity=".6"/><rect x="5" y="5" width="5" height="5" fill="#fff" opacity=".6"/></pattern>
+    <clipPath id="lg-clip"><circle cx="32" cy="32" r="30"/></clipPath>
+    <symbol id="logo-mark" viewBox="0 0 64 64">
+      <circle cx="32" cy="32" r="30" fill="url(#lg-bg)"/>
+      <g clip-path="url(#lg-clip)">
+        <rect x="0" y="43" width="64" height="21" fill="#efd8d1"/>
+        <rect x="0" y="43" width="64" height="21" fill="url(#lg-check)"/>
+      </g>
+      <path d="M32 47C28 38 28 26 32 12C36 26 36 38 32 47Z" fill="#526b53"/>
+      <path d="M30 47C24 43 17 37 16 25C24 28 29 36 30 47Z" fill="#6f8c6e"/>
+      <path d="M34 47C40 43 47 37 48 25C40 28 35 36 34 47Z" fill="#6f8c6e"/>
+      <circle cx="46" cy="16" r="3.6" fill="#c4688a"/>
+      <circle cx="32" cy="32" r="29" fill="none" stroke="#526b53" stroke-width="2"/>
+    </symbol>
+  </defs>
+</svg>
+
+<aside class="quick-dock" aria-label="Lối tắt nhanh">
+  <a class="glass" href="#san-pham">🎨 <span>Sản phẩm</span></a>
+  <a class="glass" href="#combo">🎁 <span>Combo ưu đãi</span></a>
+  <a class="glass" href="#dang-ky">👤 <span>Đăng ký</span></a>
+  <a class="glass" href="#gio-hang">🛍️ <span>Giỏ hàng</span></a>
+  <a class="glass" href="#danh-gia">⭐ <span>Đánh giá</span></a>
+</aside>
+
+<div class="toast glass" id="toast" role="status" aria-live="polite"></div>
+
+<nav class="nav glass" aria-label="Điều hướng chính">
+  <a class="brand" href="#top" aria-label="Cỏ Workshop — về đầu trang"><svg class="logo-mark" aria-hidden="true"><use href="#logo-mark"/></svg><span class="logo-word"><b>C<i>ỏ</i></b><small>workshop</small></span></a>
+  <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu">☰ Danh mục</button>
+  <div class="navlinks" id="main-menu">
+    <a href="#loi-ich">Lợi ích</a><a href="#san-pham">Sản phẩm</a><a href="#combo">Combo</a><a href="#theo-dip">Theo dịp lễ</a><a href="#trai-nghiem">Workshop</a><a href="#dang-ky">Đăng ký</a><a href="#danh-gia">Đánh giá</a><a href="#faq">FAQ</a>
+  </div>
+  <a class="btn" href="#gio-hang">🛍️ Giỏ hàng<span class="badge" id="cart-count">0</span></a>
+</nav>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero wrap">
+  <div class="reveal">
+    <span class="eyebrow">✿ Cùng Cỏ làm điều xinh xắn</span>
+    <h1>Chạm tay vào<br>những điều <em>bé xinh.</em></h1>
+    <p>Một góc nhỏ để bạn thỏa sức sáng tạo, tự tay làm nên món đồ mang dấu ấn riêng. Từ chiếc gương vỏ sò, khung tranh đến những món quà thủ công đầy yêu thương.</p>
+    <div class="actions">
+      <a class="btn" href="#san-pham">Khám phá workshop →</a>
+      <a class="link" href="#combo">Xem combo ưu đãi</a>
+    </div>
+    <div class="stats">
+      <div><b>5+</b><span>món tự tay làm</span></div>
+      <div><b>3</b><span>combo ưu đãi</span></div>
+      <div><b>♡</b><span>được tặng hộp quà &amp; thư viết tay</span></div>
+    </div>
+  </div>
+  <div class="art reveal" id="hero-art">
+    <div class="checker"></div>
+    <div class="art-card"><div class="craft">🎨</div><div class="art-caption">made with love, by you</div></div>
+    <div class="chip glass c1">🧵 Tự tay sáng tạo</div>
+    <div class="chip glass c2">♡ Một trải nghiệm đáng nhớ</div>
+  </div>
+</section>
+
+<!-- LỢI ÍCH -->
+<section class="section wrap" id="loi-ich">
+  <div class="head reveal">
+    <span class="eyebrow">Vì sao chọn Cỏ</span>
+    <h2>Một buổi hẹn nhỏ, nhiều niềm vui</h2>
+    <p>Không cần khéo tay, không cần kinh nghiệm — chỉ cần bạn muốn thử một điều mới.</p>
+  </div>
+  <div class="benefits">
+    <article class="benefit glass reveal"><div class="ico">🌿</div><h3>Ai cũng làm được</h3><p>Workshop hướng đến niềm vui tự tay làm. Bạn cứ thoải mái thử theo phong cách của mình.</p></article>
+    <article class="benefit glass reveal"><div class="ico">🧸</div><h3>Mang về thành phẩm</h3><p>Tự chọn màu sắc, phụ kiện và cách trang trí — món đồ mang dấu ấn riêng của bạn.</p></article>
+    <article class="benefit glass reveal"><div class="ico">🍪</div><h3>Có đồ ăn nhẹ</h3><p>Vừa thư giãn, trò chuyện vừa nhâm nhi bánh ngon trong buổi sáng tạo.</p></article>
+    <article class="benefit glass reveal"><div class="ico">💌</div><h3>Quà xinh đi kèm</h3><p>Bạn được Cỏ tặng hộp quà và thư viết tay, sẵn sàng gửi đến người thương.</p></article>
+  </div>
+</section>
+
+<!-- SẢN PHẨM / TÍNH NĂNG -->
+<section class="section wrap" id="san-pham">
+  <div class="head reveal">
+    <span class="eyebrow">Góc sáng tạo của Cỏ</span>
+    <h2>Chọn món bạn muốn tự tay làm</h2>
+    <p>Mỗi sản phẩm là một trải nghiệm thủ công để bạn thỏa sức phối màu, trang trí và tạo nên phiên bản của riêng mình.</p>
+  </div>
+  <div class="grid">
+    <article class="product glass reveal"><div class="product-emoji">🪵</div><h3>Con dấu gỗ</h3><div class="price">55.000 – 80.000đ</div><small>Kích thước tham khảo: 20 × 14.</small><div class="buy" data-item="Con dấu gỗ" data-cta="Thêm vào giỏ +"></div></article>
+    <article class="product glass reveal"><div class="product-emoji">🖼️</div><h3>Khung tranh</h3><div class="price">60.000 – 120.000đ</div><small>Nhiều kích thước để bạn lựa chọn.</small><div class="buy" data-item="Khung tranh" data-cta="Thêm vào giỏ +"></div></article>
+    <article class="product glass reveal"><div class="product-emoji">☕</div><h3>Ly thủy tinh, gốm, sứ</h3><div class="price">80.000 – 150.000đ</div><small>Nhiều kiểu ly và chất liệu khác nhau.</small><div class="buy" data-item="Ly thủy tinh, gốm, sứ" data-cta="Thêm vào giỏ +"></div></article>
+    <article class="product glass reveal"><div class="product-emoji">💐</div><h3>Hoa thủ công</h3><div class="price">40.000 – 120.000đ</div><small>Lựa chọn hoa tươi hoặc hoa giả.</small><div class="buy" data-item="Hoa thủ công" data-cta="Thêm vào giỏ +"></div></article>
+    <article class="product glass reveal"><div class="product-emoji">🪞</div><h3>Gương vỏ sò</h3><div class="price">70.000 – 170.000đ</div><small>Trang trí chiếc gương theo phong cách riêng.</small><div class="buy" data-item="Gương vỏ sò" data-cta="Thêm vào giỏ +"></div></article>
+    <article class="product glass reveal"><div class="product-emoji">🎁</div><h3>Quà tặng từ Cỏ</h3><div class="price">Được tặng hộp quà &amp; thư viết tay</div><small>Gửi gắm lời thương bằng món quà do chính tay bạn tạo nên.</small></article>
+  </div>
+</section>
+
+<!-- COMBO -->
+<section class="section wrap" id="combo">
+  <div class="combo-wrap reveal">
+    <div class="head">
+      <span class="eyebrow">Chọn combo — nhận thêm niềm vui</span>
+      <h2>Combo xinh, giá yêu thương</h2>
+      <p>Các gợi ý kết hợp sản phẩm để bạn có một buổi sáng tạo trọn vẹn hơn.</p>
+    </div>
+    <div class="grid">
+      <article class="combo glass"><span class="number">COMBO 01</span><h3>Gương &amp; Hoa</h3><div class="price">260.000đ</div><p>Kết hợp gương vỏ sò và hoa thủ công.</p><div class="buy" data-item="Combo 1 — Gương & Hoa" data-cta="Thêm combo +"></div></article>
+      <article class="combo glass"><span class="number">COMBO 02</span><h3>Khung tranh, Hoa &amp; Con dấu</h3><div class="price">269.000đ</div><p>Một set sáng tạo với ba món đồ thủ công.</p><div class="buy" data-item="Combo 2 — Khung tranh, Hoa & Con dấu" data-cta="Thêm combo +"></div></article>
+      <article class="combo glass"><span class="number">COMBO 03</span><h3>Hoa &amp; Ly</h3><div class="price">229.000đ</div><p>Kết hợp hoa thủ công và chiếc ly bạn yêu thích.</p><div class="buy" data-item="Combo 3 — Hoa & Ly" data-cta="Thêm combo +"></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- THEO DỊP LỄ -->
+<section class="section wrap" id="theo-dip">
+  <div class="head reveal">
+    <span class="eyebrow">Cỏ theo mùa lễ hội</span>
+    <h2>Mỗi dịp lễ, một món quà riêng</h2>
+    <p>Cỏ có thể thay đổi màu sắc, phụ kiện và cách gói quà theo từng dịp đặc biệt. Đây là những ý tưởng bộ sưu tập theo mùa để bạn lựa chọn.</p>
+  </div>
+  <div class="grid">
+    <article class="season-card glass reveal"><div class="season-icon">💗</div><span class="season-tag">Valentine · 14/2</span><h3>Love Notes</h3><p>Gương vỏ sò phối hoa hồng, khung tranh đôi và thư viết tay gửi người thương.</p><div class="buy" data-item="Combo Valentine — Love Notes" data-cta="Chọn bộ sưu tập +"></div></article>
+    <article class="season-card glass reveal"><div class="season-icon">🌷</div><span class="season-tag">8/3 · 20/10</span><h3>Bloom for Her</h3><p>Hoa thủ công, ly trang trí và hộp quà dịu dàng dành tặng mẹ, cô giáo hoặc bạn bè.</p><div class="buy" data-item="Combo Bloom for Her" data-cta="Chọn bộ sưu tập +"></div></article>
+    <article class="season-card glass reveal"><div class="season-icon">🎓</div><span class="season-tag">20/11 · Tri ân</span><h3>Thank You, Teacher</h3><p>Khung tranh lời cảm ơn, con dấu gỗ và thiệp viết tay mang dấu ấn riêng.</p><div class="buy" data-item="Combo Thank You Teacher" data-cta="Chọn bộ sưu tập +"></div></article>
+    <article class="season-card glass reveal"><div class="season-icon">🎄</div><span class="season-tag">Giáng sinh</span><h3>Cozy Christmas</h3><p>Ly trang trí chủ đề Noel, hoa thủ công tông đỏ xanh và phụ kiện mùa đông.</p><div class="buy" data-item="Combo Cozy Christmas" data-cta="Chọn bộ sưu tập +"></div></article>
+    <article class="season-card glass reveal"><div class="season-icon">🧧</div><span class="season-tag">Tết Nguyên Đán</span><h3>Spring Wishes</h3><p>Hoa thủ công sắc xuân, khung tranh lời chúc và món quà nhỏ đầu năm.</p><div class="buy" data-item="Combo Spring Wishes" data-cta="Chọn bộ sưu tập +"></div></article>
+    <article class="season-card glass reveal"><div class="season-icon">🎂</div><span class="season-tag">Sinh nhật · Dịp riêng</span><h3>Made for You</h3><p>Phối sản phẩm theo màu yêu thích, kèm hộp quà và lời nhắn cá nhân hóa.</p><div class="buy" data-item="Combo Made for You" data-cta="Chọn bộ sưu tập +"></div></article>
+  </div>
+  <p class="form-note" style="text-align:center;margin-top:18px">Các bộ sưu tập theo dịp là gợi ý concept. Giá và tình trạng nhận đặt cần được Cỏ xác nhận theo từng mùa.</p>
+</section>
+
+<!-- ĐỒ ĂN NHẸ -->
+<section class="section wrap" id="qua-tang">
+  <div class="snack-banner glass reveal">
+    <div class="snack-art">🍪🧃🍓</div>
+    <div class="snack-copy">
+      <span class="eyebrow">Một chút ngọt ngào dành riêng cho bạn</span>
+      <h2>Đến Cỏ làm đồ xinh, còn có đồ ăn nhẹ nữa! ♡</h2>
+      <p>Mỗi khi ghé workshop, bạn còn được Cỏ chuẩn bị đồ ăn nhẹ để vừa thư giãn, trò chuyện vừa tận hưởng khoảng thời gian sáng tạo. Một buổi hẹn thủ công có thêm chút bánh ngon và niềm vui nho nhỏ.</p>
+      <p><b>Quà nhỏ, trải nghiệm thêm vui — Cỏ luôn mong bạn có một buổi thật dễ thương.</b></p>
+    </div>
+  </div>
+</section>
+
+<!-- TRẢI NGHIỆM -->
+<section class="section wrap" id="trai-nghiem">
+  <div class="feature">
+    <div class="feature-art reveal"><span>🧸</span><div class="note glass">Một buổi hẹn với sắc màu, chất liệu và trí tưởng tượng của riêng bạn.</div></div>
+    <div class="feature-copy reveal">
+      <span class="eyebrow">Không chỉ là một món đồ</span>
+      <h2>Mang về thành phẩm, giữ lại kỷ niệm.</h2>
+      <p>Đến với Cỏ, bạn có khoảng thời gian thư giãn và tự do sáng tạo. Không cần phải thật khéo tay — chỉ cần bạn muốn thử điều mới.</p>
+      <ul class="checklist">
+        <li><span class="tick">✓</span><span>Tự chọn màu sắc, phụ kiện và cách trang trí theo sở thích.</span></li>
+        <li><span class="tick">✓</span><span>Thỏa sức sáng tạo sản phẩm thủ công mang dấu ấn cá nhân.</span></li>
+        <li><span class="tick">✓</span><span>Có thể chọn combo và chuẩn bị món quà dành tặng người thương.</span></li>
+        <li><span class="tick">✓</span><span>Được tặng hộp quà và thư viết tay để gửi gắm lời thương cùng món đồ bạn tự làm.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ĐẶT LỊCH -->
+<section class="section wrap">
+  <div class="head reveal">
+    <span class="eyebrow">Thông tin đặt lịch</span>
+    <h2>Đặt chỗ thật dễ dàng</h2>
+    <p>Một vài lưu ý trước khi bạn hẹn Cỏ cho buổi sáng tạo của mình.</p>
+  </div>
+  <div class="policy">
+    <article class="glass reveal"><div class="e">🌷</div><b>Đặt lịch workshop</b><p>Liên hệ Cỏ để trao đổi sản phẩm, thời gian và số lượng người tham gia.</p></article>
+    <article class="glass reveal"><div class="e">💌</div><b>Cọc 30%</b><p>Khách đặt lịch cần thanh toán trước 30% để xác nhận lịch hẹn. Lịch chỉ được giữ khi Cỏ đã nhận khoản cọc.</p></article>
+    <article class="glass reveal late"><div class="e">⏰</div><b>Đến trễ 30 phút</b><p>Nếu khách đến trễ từ 30 phút so với giờ hẹn, lịch sẽ được hủy và Cỏ giữ lại khoản cọc 30%. Cần dời lịch, bạn nhắn Cỏ sớm nhé.</p></article>
+    <article class="glass reveal"><div class="e">🎀</div><b>Ưu đãi theo dịp</b><p>Cỏ có thể triển khai phụ kiện trang trí theo chủ đề từng dịp và các combo tự làm bán online.</p></article>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section wrap" id="dat-lich">
+  <div class="cta reveal">
+    <span class="eyebrow">A little craft, a lot of joy</span>
+    <h2>Hẹn bạn ở workshop Cỏ!</h2>
+    <p>Chọn món đồ bạn thích và bắt đầu tạo nên thành phẩm của riêng mình.<br>Nhắn Cỏ để hỏi lịch và giữ chỗ nhé.</p>
+    <p class="rule">💌 Cọc trước 30% để xác nhận lịch hẹn · ⏰ Đến trễ 30 phút, lịch sẽ hủy và Cỏ giữ lại tiền cọc · 🎁 Được tặng hộp quà &amp; thư viết tay.</p>
+    <!-- Link Facebook của Cỏ -->
+    <a class="btn light" href="https://www.facebook.com/share/1Adw1ovmpe/" target="_blank" rel="noopener">Liên hệ đặt lịch ✿</a>
+  </div>
+</section>
+
+<!-- ĐĂNG KÝ + GIỎ HÀNG -->
+<section class="section wrap" id="dang-ky">
+  <div class="head reveal">
+    <span class="eyebrow">Thành viên Cỏ</span>
+    <h2>Đăng ký &amp; mua sắm online</h2>
+    <p>Đăng ký bằng họ tên thật, chọn món đồ bạn yêu thích và gửi đơn đặt hàng ngay trên website.</p>
+  </div>
+  <div class="shop-layout">
+    <div class="panel glass reveal">
+      <h3>🌷 Đăng ký thành viên</h3>
+      <form id="member-form" class="form-grid" novalidate>
+        <div class="field full"><label for="member-name">Họ và tên thật *</label><input id="member-name" required maxlength="80" placeholder="Nhập họ và tên của bạn" autocomplete="name"></div>
+        <div class="field"><label for="member-email">Email *</label><input id="member-email" type="email" required placeholder="ban@email.com" autocomplete="email"></div>
+        <div class="field"><label for="member-contact">Số điện thoại *</label><input id="member-contact" type="tel" required placeholder="09xx xxx xxx" autocomplete="tel"></div>
+        <div class="field full"><button class="btn" type="submit">Đăng ký thành viên ♡</button></div>
+      </form>
+      <div id="member-message" class="form-note" aria-live="polite" style="margin-top:12px">Thông tin chỉ dùng để minh họa quy trình đăng ký trong bản demo này.</div>
+    </div>
+
+    <div class="panel glass reveal" id="gio-hang">
+      <h3>🛍️ Giỏ hàng của bạn</h3>
+      <div id="cart-items" class="cart-list"></div>
+      <div class="total"><span>Tạm tính</span><span id="cart-total">0đ</span></div>
+      <p class="form-note" id="cart-note" style="margin:6px 0 0"></p>
+      <form id="checkout-form" class="form-grid" style="margin-top:18px" novalidate>
+        <div class="field full"><label for="order-name">Họ tên người nhận *</label><input id="order-name" required placeholder="Họ và tên" autocomplete="name"></div>
+        <div class="field"><label for="order-phone">Số điện thoại *</label><input id="order-phone" type="tel" required placeholder="09xx xxx xxx" autocomplete="tel"></div>
+        <div class="field"><label for="payment">Thanh toán</label><select id="payment"><option>Thanh toán khi nhận hàng (COD)</option><option>Chuyển khoản (xác nhận thủ công)</option></select></div>
+        <div class="field full"><label for="order-address">Địa chỉ nhận hàng *</label><input id="order-address" required placeholder="Số nhà, đường, phường/xã, tỉnh/thành" autocomplete="street-address"></div>
+        <div class="field full"><label for="order-note">Ghi chú</label><textarea id="order-note" placeholder="Ví dụ: lời nhắn trên thiệp, lựa chọn màu sắc..."></textarea></div>
+        <div class="field full"><button class="btn" type="submit">Gửi đơn đặt hàng →</button></div>
+      </form>
+      <div id="order-message" class="form-note" aria-live="polite" style="margin-top:12px">Đây là bản demo front-end: đơn hàng chỉ hiển thị xác nhận trên trình duyệt, chưa kết nối thanh toán hoặc hệ thống quản lý đơn.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ĐÁNH GIÁ -->
+<section class="section wrap" id="danh-gia">
+  <div class="head reveal">
+    <span class="eyebrow">Lời thương gửi Cỏ</span>
+    <h2>Khách hàng nói gì?</h2>
+    <p>Chia sẻ cảm nhận sau khi trải nghiệm sản phẩm hoặc workshop để Cỏ ngày càng hoàn thiện hơn.</p>
+  </div>
+  <div class="shop-layout">
+    <div class="panel glass reveal">
+      <h3>✿ Viết đánh giá</h3>
+      <form id="review-form" class="form-grid">
+        <div class="field full"><label for="review-product">Sản phẩm / combo</label>
+          <select id="review-product">
+            <option>Con dấu gỗ</option><option>Khung tranh</option><option>Ly thủy tinh, gốm, sứ</option><option>Hoa thủ công</option><option>Gương vỏ sò</option>
+            <option>Combo 1 — Gương &amp; Hoa</option><option>Combo 2 — Khung tranh, Hoa &amp; Con dấu</option><option>Combo 3 — Hoa &amp; Ly</option><option>Trải nghiệm workshop</option>
+          </select></div>
+        <div class="field full"><label>Đánh giá sao</label>
+          <div class="rating-stars" id="rating-picker" role="group" aria-label="Chọn số sao">
+            <button type="button" data-rating="1" aria-label="1 sao">★</button><button type="button" data-rating="2" aria-label="2 sao">★</button><button type="button" data-rating="3" aria-label="3 sao">★</button><button type="button" data-rating="4" aria-label="4 sao">★</button><button type="button" data-rating="5" aria-label="5 sao">★</button>
+          </div></div>
+        <div class="field full"><label for="review-name">Tên hiển thị *</label><input id="review-name" required maxlength="60" placeholder="Tên của bạn"></div>
+        <div class="field full"><label for="review-content">Nhận xét *</label><textarea id="review-content" required maxlength="600" placeholder="Chia sẻ trải nghiệm của bạn..."></textarea></div>
+        <div class="field full"><button class="btn" type="submit">Gửi đánh giá ♡</button></div>
+      </form>
+      <p class="form-note" style="margin-top:10px">Vui lòng viết nhận xét chân thực và lịch sự. Bản demo lưu đánh giá trên thiết bị đang sử dụng.</p>
+    </div>
+    <div class="panel glass reveal"><h3>💌 Đánh giá mới nhất</h3><div id="review-list"></div></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section wrap" id="faq">
+  <div class="head reveal"><span class="eyebrow">Bạn hỏi, Cỏ trả lời</span><h2>FAQ — Những điều cần biết</h2></div>
+  <div class="faq reveal">
+    <details class="glass"><summary>Mình không khéo tay thì có tham gia được không?</summary><p>Được nhé! Workshop hướng đến trải nghiệm sáng tạo và niềm vui tự tay làm sản phẩm. Bạn cứ thoải mái thử theo phong cách của mình.</p></details>
+    <details class="glass"><summary>Giá sản phẩm đã bao gồm những gì?</summary><p>Giá được niêm yết theo từng sản phẩm và combo. Bạn vui lòng nhắn Cỏ để xác nhận nội dung cụ thể của buổi workshop trước khi đặt lịch.</p></details>
+    <details class="glass"><summary>Đặt lịch cần cọc bao nhiêu?</summary><p>Khách đặt lịch cần cọc trước 30% để xác nhận lịch hẹn. Lịch chỉ được giữ khi Cỏ đã nhận khoản cọc.</p></details>
+    <details class="glass"><summary>Nếu mình đến trễ thì sao?</summary><p>Nếu bạn đến trễ từ 30 phút so với giờ hẹn, lịch sẽ được hủy và Cỏ giữ lại khoản cọc 30%. Nếu có việc cần dời lịch hoặc báo trễ, bạn hãy nhắn Cỏ càng sớm càng tốt nhé.</p></details>
+    <details class="glass"><summary>Có thể mua combo online không?</summary><p>Cỏ có định hướng bán online các combo tự làm. Hãy liên hệ để kiểm tra combo và tình trạng nhận đơn hiện tại.</p></details>
+    <details class="glass"><summary>Có được tặng hộp quà và thư viết tay không?</summary><p>Có nhé! Bạn được Cỏ tặng hộp quà và thư viết tay, để gửi gắm lời thương cùng món đồ do chính tay bạn làm.</p></details>
+    <details class="glass"><summary>Đến workshop có được phục vụ đồ ăn nhẹ không?</summary><p>Có nhé! Cỏ chuẩn bị đồ ăn nhẹ dành tặng khách khi đến tham gia workshop.</p></details>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <a class="brand footer-brand" href="#top" aria-label="Cỏ Workshop — về đầu trang"><svg class="logo-mark" aria-hidden="true"><use href="#logo-mark"/></svg><span class="logo-word"><b>C<i>ỏ</i></b><small>workshop</small></span></a>
+  <div><a class="fb-link" href="https://www.facebook.com/share/1Adw1ovmpe/" target="_blank" rel="noopener noreferrer" aria-label="Theo dõi Cỏ trên Facebook (mở tab mới)"><span class="fb-ico" aria-hidden="true">f</span>Theo dõi Cỏ trên Facebook</a></div>
+  <div>© <span id="year"></span> CỎ Workshop · Made with love, made by you 🌿</div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const money = n => new Intl.NumberFormat('vi-VN').format(n) + 'đ';
+
+  $('year').textContent = new Date().getFullYear();
+
+  /* ---------- hiện dần khi cuộn ---------- */
+  const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); } }), {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  /* ---------- menu mobile ---------- */
+  const mt = $('menu-toggle'), mm = $('main-menu');
+  function closeMenu(){ mm.classList.remove('open'); mt.setAttribute('aria-expanded','false'); mt.textContent = '☰ Danh mục'; }
+  mt.addEventListener('click', () => {
+    const o = mm.classList.toggle('open');
+    mt.setAttribute('aria-expanded', String(o));
+    mt.textContent = o ? '✕ Đóng danh mục' : '☰ Danh mục';
+  });
+  mm.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+
+  /* ---------- toast ---------- */
+  const toast = $('toast'); let tt = 0;
+  function say(msg){ toast.textContent = msg; toast.classList.add('show'); clearTimeout(tt); tt = setTimeout(()=>toast.classList.remove('show'), 1800); }
+
+  /* ---------- giỏ hàng ---------- */
+  // Bảng giá theo kích thước / loại — sửa tên, kích thước và giá ngay tại đây.
+  //   variants: [[nhãn hiển thị, giá]]   price: giá cố định   giá 0 = Cỏ báo giá sau
+  const CATALOG = {
+    'Con dấu gỗ':            {variants:[['Nhỏ · 10 × 7 cm',55000],['Vừa · 15 × 10 cm',65000],['Lớn · 20 × 14 cm',80000]]},
+    'Khung tranh':           {variants:[['Nhỏ · 13 × 18 cm',60000],['Vừa · 20 × 25 cm',90000],['Lớn · 30 × 40 cm',120000]]},
+    'Ly thủy tinh, gốm, sứ': {variants:[['Ly thủy tinh',80000],['Ly gốm',110000],['Ly sứ',150000]]},
+    'Hoa thủ công':          {variants:[['Hoa giả · bó nhỏ',40000],['Hoa giả · bó vừa',70000],['Hoa tươi · bó nhỏ',90000],['Hoa tươi · bó lớn',120000]]},
+    'Gương vỏ sò':           {variants:[['Mini · 10 cm',70000],['Nhỏ · 15 cm',100000],['Vừa · 20 cm',130000],['Lớn · 30 cm',170000]]},
+    'Combo 1 — Gương & Hoa':                {price:260000},
+    'Combo 2 — Khung tranh, Hoa & Con dấu': {price:269000},
+    'Combo 3 — Hoa & Ly':                   {price:229000},
+    'Combo Valentine — Love Notes': {price:0},
+    'Combo Bloom for Her':          {price:0},
+    'Combo Thank You Teacher':      {price:0},
+    'Combo Cozy Christmas':         {price:0},
+    'Combo Spring Wishes':          {price:0},
+    'Combo Made for You':           {price:0}
+  };
+  const MAXQ = 20;
+  let cart = {};   // khóa = tên||kích thước → {name, variant, price, qty}
+
+  function lineText(l){ return l.price === 0 ? 'Liên hệ báo giá' : money(l.price); }
+  function needsQuote(){ return Object.values(cart).some(l => l.price === 0); }
+  function cartSum(){ return Object.values(cart).reduce((s,l) => s + l.price*l.qty, 0); }
+  function totalText(){
+    const sum = cartSum();
+    if(needsQuote()) return sum > 0 ? money(sum) + ' + mục báo giá' : 'Cần xác nhận giá';
+    return money(sum);
+  }
+
+  function addToCart(name, variant, price, qty){
+    const key = name + '||' + (variant || '');
+    if(cart[key]) cart[key].qty = Math.min(99, cart[key].qty + qty);
+    else cart[key] = {name, variant, price, qty};
+    renderCart();
+    say(`Đã thêm ${qty} × ${name}${variant ? ' (' + variant + ')' : ''} ♡`);
+  }
+
+  function renderCart(){
+    const lines = Object.entries(cart);
+    const count = lines.reduce((s,[,l]) => s + l.qty, 0);
+    const badge = $('cart-count'); badge.textContent = count;
+    badge.classList.remove('bump'); void badge.offsetWidth; badge.classList.add('bump');
+
+    $('cart-items').innerHTML = lines.length
+      ? lines.map(([k,l]) => `<div class="cart-row"><div><b>${esc(l.name)}</b>${l.variant ? `<br><span class="sub">${esc(l.variant)}</span>` : ''}<br>${esc(lineText(l))} × ${l.qty}${l.price ? ` = <span class="line">${money(l.price*l.qty)}</span>` : ''}</div>
+          <div class="qty"><button type="button" data-qty="-1" data-key="${esc(k)}" aria-label="Giảm">−</button>${l.qty}<button type="button" data-qty="1" data-key="${esc(k)}" aria-label="Tăng">+</button></div></div>`).join('')
+      : '<p class="form-note">Giỏ hàng đang trống. Hãy chọn sản phẩm hoặc combo ở phía trên nhé!</p>';
+
+    $('cart-total').textContent = totalText();
+    $('cart-note').textContent = needsQuote() ? 'Có bộ sưu tập theo dịp — Cỏ sẽ báo giá sau khi nhận đơn.' : '';
+  }
+
+  // nút − / + trong giỏ hàng
+  document.addEventListener('click', e => {
+    const q = e.target.closest('[data-qty]');
+    if(!q) return;
+    const k = q.dataset.key, l = cart[k]; if(!l) return;
+    l.qty = Math.min(99, l.qty + Number(q.dataset.qty));
+    if(l.qty <= 0) delete cart[k];
+    renderCart();
+  });
+
+  // khung chọn kích thước + số lượng trên từng sản phẩm / combo
+  function initBuy(box){
+    const name = box.dataset.item, cfg = CATALOG[name];
+    if(!cfg){ console.warn('Chưa có giá cho:', name); return; }
+    let qty = 1;
+    const select = cfg.variants
+      ? `<select aria-label="Chọn kích thước / loại cho ${esc(name)}">${cfg.variants.map((v,i) => `<option value="${i}">${esc(v[0])} — ${money(v[1])}</option>`).join('')}</select>`
+      : '';
+    box.innerHTML = `${select}
+      <div class="buy-line">
+        <div class="stepper"><button type="button" data-d="-1" aria-label="Giảm số lượng">−</button><b>1</b><button type="button" data-d="1" aria-label="Tăng số lượng">+</button></div>
+        <span class="buy-total"></span>
+      </div>
+      <button class="mini-btn" type="button" data-buy>${esc(box.dataset.cta || 'Thêm vào giỏ +')}</button>`;
+    const sel = box.querySelector('select'), qEl = box.querySelector('.stepper b'), tEl = box.querySelector('.buy-total');
+    const cur = () => cfg.variants ? cfg.variants[Number(sel.value)] : [null, cfg.price];
+    function upd(){
+      qEl.textContent = qty;
+      const price = cur()[1];
+      tEl.textContent = price === 0 ? 'Liên hệ báo giá' : money(price * qty);
+    }
+    if(sel) sel.addEventListener('change', upd);
+    box.addEventListener('click', e => {
+      const d = e.target.closest('[data-d]');
+      if(d){ qty = Math.min(MAXQ, Math.max(1, qty + Number(d.dataset.d))); upd(); return; }
+      if(e.target.closest('[data-buy]')){
+        const [label, price] = cur();
+        addToCart(name, label, price, qty);
+        qty = 1; upd();
+      }
+    });
+    upd();
+  }
+  document.querySelectorAll('.buy').forEach(initBuy);
+  renderCart();
+
+  /* ---------- form thành viên + đặt hàng ---------- */
+  const phoneOK = v => /^(0|\+84)\d{9}$/.test(v.replace(/[\s.\-]/g,''));
+  $('member-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const name = $('member-name').value.trim(), email = $('member-email').value.trim(), phone = $('member-contact').value;
+    const msg = $('member-message');
+    if(name.length < 2){ msg.textContent = 'Bạn nhập họ tên giúp Cỏ nhé.'; return; }
+    if(!/^\S+@\S+\.\S+$/.test(email)){ msg.textContent = 'Email chưa hợp lệ.'; return; }
+    if(!phoneOK(phone)){ msg.textContent = 'Số điện thoại chưa đúng (ví dụ: 0901234567).'; return; }
+    msg.textContent = `Cảm ơn ${name}! Form đăng ký đã được ghi nhận trong bản demo trên trình duyệt.`;
+    $('order-name').value = name; $('order-phone').value = phone;
+    say('Đăng ký thành công 💚');
+  });
+  $('checkout-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const box = $('order-message'), lines = Object.values(cart);
+    if(!lines.length){ box.innerHTML = '<div class="notice warn">Bạn hãy thêm ít nhất một sản phẩm vào giỏ hàng trước khi đặt nhé.</div>'; return; }
+    const name = $('order-name').value.trim(), addr = $('order-address').value.trim();
+    if(name.length < 2 || addr.length < 5){ box.innerHTML = '<div class="notice warn">Vui lòng nhập họ tên và địa chỉ nhận hàng.</div>'; return; }
+    if(!phoneOK($('order-phone').value)){ box.innerHTML = '<div class="notice warn">Số điện thoại chưa đúng (ví dụ: 0901234567).</div>'; return; }
+    const no = 'CO-' + Date.now().toString().slice(-7);
+    const items = lines.map(l => `${l.qty} × ${esc(l.name)}${l.variant ? ' (' + esc(l.variant) + ')' : ''}`).join('<br>');
+    box.innerHTML = `<div class="notice"><b>Đã tạo đơn demo ${no}!</b><br>${items}<br><br>Cảm ơn ${esc(name)}. Tổng tạm tính: <b>${esc(totalText())}</b>. Phương thức: ${esc($('payment').value)}. Đây chưa phải xác nhận thanh toán/đơn hàng thật; cần kết nối máy chủ để tiếp nhận đơn.</div>`;
+    cart = {}; renderCart();
+  });
+
+  /* ---------- đánh giá ---------- */
+  let rating = 5;
+  const stars = [...document.querySelectorAll('#rating-picker button')];
+  const paint = () => stars.forEach(b => b.classList.toggle('active', Number(b.dataset.rating) <= rating));
+  stars.forEach(b => b.addEventListener('click', () => { rating = Number(b.dataset.rating); paint(); }));
+  paint();
+  const KEY = 'co-workshop-reviews';
+  const readReviews = () => { try{ return JSON.parse(localStorage.getItem(KEY) || '[]'); }catch(_){ return []; } };
+  function loadReviews(){
+    const rs = readReviews(), list = $('review-list');
+    list.innerHTML = rs.length
+      ? rs.slice().reverse().map(r => `<article class="review-card"><div class="review-top"><span class="review-name">${esc(r.name)} · ${esc(r.product)}</span><span class="review-stars">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</span></div><p>${esc(r.content)}</p></article>`).join('')
+      : '<p class="form-note">Chưa có đánh giá nào. Hãy là người đầu tiên chia sẻ nhé!</p>';
+  }
+  $('review-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const r = { name:$('review-name').value.trim(), product:$('review-product').value, rating, content:$('review-content').value.trim() };
+    if(!r.name || !r.content) return;
+    const rs = readReviews(); rs.push(r);
+    try{ localStorage.setItem(KEY, JSON.stringify(rs)); }catch(_){}
+    e.target.reset(); rating = 5; paint(); loadReviews(); say('Cảm ơn lời thương của bạn ✿');
+  });
+  loadReviews();
+
+  /* ---------- hero nghiêng nhẹ theo chuột ---------- */
+  const art = document.querySelector('.art-card'), artBox = $('hero-art');
+  if(!reduce && matchMedia('(hover:hover) and (pointer:fine)').matches){
+    artBox.addEventListener('mousemove', e => {
+      const r = artBox.getBoundingClientRect(), x = (e.clientX-r.left)/r.width-.5, y = (e.clientY-r.top)/r.height-.5;
+      art.style.transform = `perspective(900px) rotateY(${x*7}deg) rotateX(${-y*7}deg)`;
+    });
+    artBox.addEventListener('mouseleave', () => art.style.transform = '');
+  }
+
+})();
+</script>
+</body>
+</html>
